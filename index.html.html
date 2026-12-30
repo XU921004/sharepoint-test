@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALP 家庭專區：結婚・懷孕・生產・育兒・照顧家人</title>
+<meta name="claude:search" content="員工版家庭專區說明頁，依結婚、懷孕、生產、育兒、照顧家人五個階段整理假別、津貼、公司福利與申請方式。內含育兒津貼、產假薪資與重要日期三個試算工具。黑白黃配色的單頁式 HR 指南，類似員工手冊或婚孕產育權益懶人包。">
+<style>
+  :root {
+    --ink: #0A0A0A; --white: #FFFFFF; --neon: #FAF054; --neon-soft: #FCF7A6;
+    --grey: #D5D5D5; --surface: #F7F7F7; --line: #E4E4E4; --fg2: #3A3A3A; --fg3: #595959;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  body { margin: 0; background: var(--white); color: var(--ink);
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+    font-size: 16px; line-height: 1.7; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  header { background: var(--ink); color: var(--white); padding: 40px 0 32px; }
+  .eyebrow { font-size: 13px; letter-spacing: .16em; color: var(--neon); margin: 0 0 8px; font-weight: 700; }
+  header h1 { font-size: 32px; line-height: 1.3; margin: 0 0 8px; }
+  header p.lead { margin: 0 0 20px; color: #D5D5D5; }
+  .effective { display: inline-block; background: var(--neon); color: var(--ink); font-weight: 700; padding: 4px 12px; font-size: 14px; }
+
+  nav.stages { position: sticky; top: 0; z-index: 10; background: var(--ink); border-top: 1px solid #2a2a2a; }
+  nav.stages ol { list-style: none; margin: 0; padding: 0; display: flex; overflow-x: auto; }
+  nav.stages li { flex: 0 0 auto; }
+  nav.stages a { display: block; padding: 12px 18px; color: #BFBFBF; text-decoration: none; font-weight: 700; font-size: 15px; border-bottom: 4px solid transparent; white-space: nowrap; }
+  nav.stages a span { color: var(--neon); margin-right: 6px; font-size: 13px; }
+  nav.stages a:hover, nav.stages a:focus-visible { color: var(--white); border-bottom-color: var(--neon); outline: none; }
+
+  section.stage { padding: 48px 0 16px; }
+  section.stage + section.stage { border-top: 1px solid var(--line); }
+  .stage-label { font-size: 13px; font-weight: 700; letter-spacing: .12em; color: var(--fg3); margin: 0 0 4px; }
+  h2 { font-size: 26px; margin: 0 0 8px; line-height: 1.35; }
+  .intro { color: var(--fg2); margin: 0 0 24px; }
+  h3 { font-size: 19px; margin: 0; line-height: 1.4; }
+  h4 { font-size: 15px; margin: 16px 0 6px; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; margin-bottom: 32px; }
+  .card { border: 1px solid var(--line); padding: 20px 22px; background: var(--white); display: flex; flex-direction: column; }
+  .card.wide { grid-column: 1 / -1; }
+  .card .who { font-size: 13px; color: var(--fg3); margin: 2px 0 10px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; padding: 0; list-style: none; }
+  .pills li { font-size: 13px; background: var(--surface); border: 1px solid var(--line); padding: 2px 10px; }
+  .pills li.hl { background: var(--neon); border-color: var(--neon); font-weight: 700; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 1px 8px; margin-left: 8px; vertical-align: 3px; }
+  .tag.new { background: var(--neon); }
+  .tag.co { background: var(--ink); color: var(--white); }
+  .card ul { margin: 0; padding-left: 20px; }
+  .card li { margin-bottom: 6px; }
+  .card p { margin: 0 0 8px; }
+  .apply { margin-top: auto; padding-top: 12px; border-top: 1px dashed var(--grey); font-size: 14px; color: var(--fg2); }
+  .apply b { color: var(--ink); }
+
+  table { width: 100%; border-collapse: collapse; margin: 6px 0; font-size: 15px; }
+  th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--grey); vertical-align: top; }
+  th { background: var(--ink); color: var(--white); }
+  .table-scroll { overflow-x: auto; }
+  .small { font-size: 13px; color: var(--fg3); margin: 6px 0 0; }
+  .warn { background: var(--neon-soft); padding: 12px 16px; margin: 0 0 24px; }
+  .notice { background: var(--surface); border: 1px solid var(--line); padding: 14px 18px; margin: 0 0 24px; color: var(--fg2); font-size: 15px; }
+  .notice b { color: var(--ink); }
+
+  /* calculators */
+  .calc-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 0; border-bottom: 2px solid var(--ink); }
+  .calc-tabs button { font: inherit; font-weight: 700; font-size: 15px; padding: 10px 18px; border: 1px solid var(--grey); border-bottom: none; background: var(--white); cursor: pointer; color: var(--fg2); }
+  .calc-tabs button[aria-selected="true"] { background: var(--ink); color: var(--white); border-color: var(--ink); }
+  .calc-tabs button:focus-visible { outline: 3px solid var(--neon); outline-offset: -3px; }
+  .calc { border: 1px solid var(--ink); border-top: none; background: var(--surface); padding: 20px 22px; margin: 0 0 12px; }
+  .calc[hidden] { display: none; }
+  .calc-opts { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; margin: 0 0 16px; }
+  .calc-opts label { display: flex; flex-direction: column; font-size: 14px; font-weight: 700; gap: 4px; }
+  .calc input, .calc select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid var(--ink); background: var(--white); min-width: 160px; }
+  .calc input.money { font-size: 22px; font-weight: 700; width: 200px; }
+  .calc input:focus-visible, .calc select:focus-visible { outline: 3px solid var(--neon); outline-offset: 0; }
+  .calc .big { font-size: 28px; font-weight: 700; line-height: 1.2; margin: 4px 0 8px; }
+  .calc .big mark { background: var(--neon); color: var(--ink); padding: 0 6px; }
+  .calc td.amt, .calc th.amt { text-align: right; white-space: nowrap; }
+  .calc-empty { color: var(--fg3); margin: 0; }
+  .privacy { font-size: 13px; color: var(--fg3); margin: 0 0 12px; }
+
+  .faq details { border-bottom: 1px solid var(--line); }
+  .faq summary { cursor: pointer; padding: 14px 0; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "＋"; color: var(--fg3); }
+  .faq details[open] summary::after { content: "－"; }
+  .faq summary:focus-visible { outline: 2px solid var(--ink); }
+  .faq .ans { padding: 0 0 16px; color: var(--fg2); }
+
+  footer { background: var(--surface); border-top: 1px solid var(--line); padding: 24px 0; font-size: 13px; color: var(--fg3); margin-top: 48px; }
+  footer p { margin: 0 0 4px; }
+  @media (max-width: 600px) { header h1 { font-size: 26px; } .cards { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="eyebrow">ALP · HUMAN RESOURCES</p>
+    <h1>家庭專區</h1>
+    <p class="lead">從結婚、懷孕、生產到育兒與照顧家人，每個階段可使用的假別、津貼與公司福利，以及申請方式。</p>
+    <span class="effective">本頁依 2027 年 1 月 1 日起施行之新制整理</span>
+  </div>
+</header>
+
+<nav class="stages" aria-label="階段">
+  <div class="wrap">
+    <ol>
+      <li><a href="#marry"><span>01</span>結婚</a></li>
+      <li><a href="#pregnant"><span>02</span>懷孕</a></li>
+      <li><a href="#birth"><span>03</span>生產</a></li>
+      <li><a href="#child"><span>04</span>育兒</a></li>
+      <li><a href="#family"><span>05</span>照顧家人</a></li>
+      <li><a href="#calc"><span>＋</span>試算工具</a></li>
+      <li><a href="#faq"><span>？</span>常見問題與窗口</a></li>
+    </ol>
+  </div>
+</nav>
+
+<main>
+
+<!-- ===================== 01 結婚 ===================== -->
+<section class="stage" id="marry">
+  <div class="wrap">
+    <p class="stage-label">STAGE 01</p>
+    <h2>結婚</h2>
+    <p class="intro">婚假自 2026 年 10 月 1 日起延長為 14 日，請假期間薪資照給。</p>
+    <div class="cards">
+      <article class="card">
+        <h3>婚假</h3>
+        <p class="who">員工本人結婚</p>
+        <ul class="pills"><li class="hl">14 日</li><li>全薪</li><li>可分次請休</li></ul>
+        <ul>
+          <li>自結婚登記日前 10 日起 1 年內，一次或分次請畢。</li>
+          <li>例假日、休息日及國定假日不計入婚假日數。</li>
+        </ul>
+        <p class="apply"><b>申請：</b>於差勤系統請假，並檢附喜帖、戶口名簿或戶籍謄本。</p>
+      </article>
+      <article class="card">
+        <h3>結婚津貼<span class="tag co">公司福利</span></h3>
+        <p class="who">到職滿 3 個月之在職員工（不含實習生、工讀生）</p>
+        <ul class="pills"><li class="hl">本人 8,000 元</li><li>子女結婚 3,600 元</li></ul>
+        <ul>
+          <li>員工本人之結婚津貼，在職期間限申請一次。</li>
+          <li>夫妻皆為公司正職員工者，可各別申請。</li>
+        </ul>
+        <p class="apply"><b>申請：</b>於結婚日前後 3 個月內，填寫「婚喪喜慶津貼申請表」並檢附喜帖或結婚登記之戶籍謄本，向職工福利委員會提出。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 02 懷孕 ===================== -->
+<section class="stage" id="pregnant">
+  <div class="wrap">
+    <p class="stage-label">STAGE 02</p>
+    <h2>懷孕</h2>
+    <p class="intro">懷孕期間可請產檢假；配偶可請陪產檢及陪產假陪同產檢（詳見「生產」）。申請下列假別時，公司不得拒絕，亦不得視為缺勤而影響全勤或考績。</p>
+    <div class="cards">
+      <article class="card">
+        <h3>產檢假</h3>
+        <p class="who">懷孕之員工</p>
+        <ul class="pills"><li class="hl">7 日</li><li>全薪</li><li>以小時或半日計</li></ul>
+        <ul>
+          <li>妊娠期間用於產前檢查，或參加孕產課程。<span class="tag new">新制</span></li>
+          <li>未請畢之日數併入產假，於產假結束後的次一工作日起一次請完。<span class="tag new">新制</span></li><li>如申請產假提前銷假復職，即不能再請未請完的產檢假。</li>
+        </ul>
+        <p class="apply"><b>申請：</b>於差勤系統請假，並檢附醫療證明或孕產課程證明。</p>
+      </article>
+      <article class="card">
+        <h3>安胎休養</h3>
+        <p class="who">經醫師診斷須安胎休養之員工</p>
+        <ul class="pills"><li class="hl">依醫囑</li><li>併入住院傷病假</li></ul>
+        <ul>
+          <li>休養期間併入住院傷病假計算（2 年內合計最長 1 年）。</li>
+          <li>薪資依普通傷病假規定：一年內 5 日以內不扣薪；超過 5 日、未超過 30 日之部分，工資折半發給。</li>
+        </ul>
+        <p class="apply"><b>申請：</b>於差勤系統請假，並檢附醫師診斷證明。</p>
+      </article>
+      <article class="card">
+        <h3>妊娠期間工作保護</h3>
+        <p class="who">懷孕或哺乳期間之員工</p>
+        <ul>
+          <li>如有較為輕易之工作，得申請改調，公司不得拒絕，且不得減少工資。</li>
+          <li>妊娠或哺乳期間，不得於晚上 10 時至翌日上午 6 時工作。</li>
+        </ul>
+        <p class="apply"><b>申請：</b>請向直屬主管及 HR 提出。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 03 生產 ===================== -->
+<section class="stage" id="birth">
+  <div class="wrap">
+    <p class="stage-label">STAGE 03</p>
+    <h2>生產</h2>
+    <p class="intro">產假延長為 14 週，陪產檢及陪產假延長為 14 日；生產後另可請領勞保生育給付與政府生育補助，符合資格者每胎合計 10 萬元。</p>
+    <div class="cards">
+      <article class="card">
+        <h3>產假<span class="tag new">新制 14 週</span></h3>
+        <p class="who">分娩之員工</p>
+        <ul class="pills"><li class="hl">14 週</li><li>受僱滿 6 個月全薪</li><li>未滿 6 個月減半</li></ul>
+        <ul>
+          <li>分娩前後停止工作，給予產假 14 週，以日計，期間之例假日及國定假日一併計入。</li>
+          <li>前 8 週須停止工作；第 9 至 14 週，有工作意願者得申請提前銷假復職，公司除有正當事由外應予同意。</li>
+          <li>提前銷假須於預定復職日 10 日前提出；銷假後即不能再請剩餘的產假及未請完的產檢假。</li>
+          <li>產假期間公司不得終止勞動契約。</li>
+        </ul>
+        <p class="apply"><b>申請：</b>於差勤系統請假，並檢附出生證明等證明文件。</p>
+      </article>
+      <article class="card">
+        <h3>流產假<span class="tag new">新制延長</span></h3>
+        <p class="who">流產之員工</p>
+        <div class="table-scroll"><table>
+          <thead><tr><th>妊娠期間</th><th>假期</th></tr></thead>
+          <tbody>
+            <tr><td>3 個月以上</td><td>4 週</td></tr>
+            <tr><td>2 個月以上、未滿 3 個月</td><td>2 週</td></tr>
+            <tr><td>未滿 2 個月</td><td>10 日</td></tr>
+          </tbody>
+        </table></div>
+        <p class="small">薪資依產假規定：受僱滿 6 個月全薪，未滿 6 個月減半。懷孕 2 個月以上未滿 3 個月者休滿 1 星期後，或未滿 2 個月者休滿 5 日後，有工作意願並經公司同意，得提前銷假復職。</p>
+        <p class="apply"><b>申請：</b>於差勤系統請假，並檢附醫療證明。</p>
+      </article>
+      <article class="card">
+        <h3>陪產檢及陪產假<span class="tag new">新制 14 日</span></h3>
+        <p class="who">配偶懷孕、分娩或流產之員工</p>
+        <ul class="pills"><li class="hl">14 日</li><li>全薪</li><li>以小時或半日計</li></ul>
+        <ul>
+          <li>可用於陪伴配偶產檢、參加孕產課程、陪產（含配偶流產）、照顧新生兒及陪同出院。</li>
+          <li>陪產檢於配偶妊娠期間請休；陪產假應於配偶分娩或流產當日及其前後合計 60 日之期間內請休。<span class="tag new">新制</span></li>
+        </ul>
+        <p class="apply"><b>申請：</b>於差勤系統請假，並檢附孕婦健康手冊、醫療院所證明或出生證明。</p>
+      </article>
+      <article class="card">
+        <h3>勞保生育給付＋政府生育補助</h3>
+        <p class="who">分娩或早產之勞保女性被保險人</p>
+        <ul class="pills"><li class="hl">每胎合計 10 萬元</li><li>雙胞胎 20 萬元</li></ul>
+        <ul>
+          <li>勞保生育給付加計政府生育補助，由勞保局合併一次發給，毋須另行申請補助。</li>
+          <li>政府生育補助限本國籍，或與設有戶籍之國民結婚的外國籍、大陸地區、香港或澳門配偶；其他外國籍員工符合條件者，僅發給勞保生育給付。</li>
+        </ul>
+        <p class="apply"><b>申請：</b>員工自行至勞保局「e 化服務系統」（網頁版）線上申請。</p>
+      </article>
+      <article class="card">
+        <h3>生育津貼<span class="tag co">公司福利</span></h3>
+        <p class="who">到職滿 3 個月之在職員工</p>
+        <ul class="pills"><li class="hl">每位新生兒 3,000 元</li></ul>
+        <ul>
+          <li>以新生兒人數計，雙胞胎可領取兩份。</li>
+          <li>夫妻皆為公司正職員工者，可各別申請。</li>
+        </ul>
+        <p class="apply"><b>申請：</b>於生產日前後 3 個月內，填寫「婚喪喜慶津貼申請表」並檢附出生證明或戶籍資料，向職工福利委員會提出。</p>
+      </article>
+      <article class="card">
+        <h3>新生兒加保</h3>
+        <p class="who">員工之新生子女</p>
+        <ul>
+          <li><b>健保：</b>員工自行至 Apollo 系統填寫表單辦理眷屬加保，毋須另行通知 HR。</li>
+          <li><b>團險：</b>請提供新生兒資料予 HR Daniel Yen（分機 1152）辦理加保。</li>
+        </ul>
+        <p class="apply">保障內容請參閱 intranet「員工保險」頁面。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 04 育兒 ===================== -->
+<section class="stage" id="child">
+  <div class="wrap">
+    <p class="stage-label">STAGE 04</p>
+    <h2>育兒</h2>
+    <p class="intro">子女未滿 9 歲前，可依需要選擇以「日」請育兒假，或以較長期間申請育兒留職停薪；兩者合計每名子女最長 2 年。</p>
+
+    <div class="warn"><b>育兒假與育兒留職停薪的差別：</b>育兒假為短期請假，以日計，年資不中斷；育兒留職停薪為較長期間停止工作，期間不計年資。兩者均可依規定請領 8 成津貼。</div>
+
+    <div class="cards">
+      <article class="card">
+        <h3>育兒假<span class="tag new">新制</span></h3>
+        <p class="who">任職滿 6 個月、子女 8 歲以下（滿 9 歲前）之員工</p>
+        <ul class="pills"><li class="hl">每名子女 60 日</li><li>以日計</li><li>年資不中斷</li></ul>
+        <ul>
+          <li>適用事由：子女生病、停托、停課、預防接種、參加托育機構或學校親職活動，或其他須親自照顧之情形。</li>
+          <li>每名子女最多 60 日；子女滿 3 歲前最多請 30 日，未請完的日數可留到子女滿 9 歲前請休。</li>
+          <li>請休日數計入育兒留職停薪 2 年期間。</li>
+          <li>請假期間是否給薪依公司公告；未領薪資者，於津貼請領期間內可請領 8 成育兒留職停薪津貼（期間領有薪資者不得請領）。</li>
+          <li>不影響全勤及考績。</li>
+        </ul>
+        <p class="apply"><b>申請：</b>以全日為單位，於差勤系統請假，檢附須親自照顧的證明文件，填寫事由，並告知該子女已請過的育兒假日數及留停期間；請洽 HR 請假與留停窗口。</p>
+      </article>
+      <article class="card">
+        <h3>育兒留職停薪</h3>
+        <p class="who">任職滿 6 個月、子女 8 歲以下（滿 9 歲前）之員工</p>
+        <ul class="pills"><li class="hl">每名子女最長 2 年</li><li>可領 8 成津貼</li></ul>
+        <ul>
+          <li>期間至子女滿 9 歲止，每名子女不得逾 2 年；同時撫育 2 名以上子女者合併計算，最長以最幼子女受撫育 2 年為限。</li>
+          <li>每次申請以 6 個月以上為原則；30 日以上未滿 6 個月者，每名子女最多 4 次（含 2027 年以前已申請的次數）。需要較短天數時，可改請育兒假。</li>
+          <li>留停期間不計年資，前後年資合併計算。</li>
+          <li>期滿申請復職，公司依法不得拒絕；亦得與公司協商提前或延後復職。</li>
+        </ul>
+        <h4>留停期間之保險</h4>
+        <ul>
+          <li>可選擇繼續參加勞保、就保及健保：公司負擔之保費免繳，員工自付之保費可選擇遞延 3 年繳納。</li>
+        </ul>
+        <p class="apply"><b>申請：</b>至遲於開始日 10 日前提出（得以書面、電子郵件或通訊軟體）。</p>
+      </article>
+      <article class="card">
+        <h3>育兒留職停薪津貼</h3>
+        <p class="who">申請育兒留職停薪或育兒假，並符合就業保險請領條件之員工</p>
+        <ul class="pills"><li class="hl">投保薪資 80%</li><li>父母各 6 個月＋3 個月</li></ul>
+        <ul>
+          <li>就業保險年資合計須滿 6 個月。</li>
+          <li>按平均月投保薪資 60% 發給，政府另加發 20%，合計 80%。</li>
+          <li>每名子女父母各可請領 6 個月；雙親均領滿 6 個月後，可各再請領 3 個月（每人最長 9 個月，雙親合計最長 18 個月）。</li>
+        </ul>
+        <p class="apply"><b>申請：</b>由 HR 協助向勞保局申請；津貼核發以勞保局核定結果為準。</p>
+      </article>
+      <article class="card">
+        <h3>哺（集）乳時間</h3>
+        <p class="who">子女未滿 2 歲，須親自哺（集）乳之員工</p>
+        <ul class="pills"><li class="hl">每日 60 分鐘</li><li>視為工作時間</li></ul>
+        <ul>
+          <li>除規定之休息時間外，每日另給哺（集）乳時間 60 分鐘。</li>
+          <li>當日延長工作時間達 1 小時以上者，另給 30 分鐘。</li>
+        </ul>
+        <p class="apply"><b>申請：</b>請向直屬主管提出。</p>
+      </article>
+      <article class="card">
+        <h3>減少或調整工作時間</h3>
+        <p class="who">撫育未滿 3 歲子女之員工</p>
+        <ul class="pills"><li class="hl">二擇一</li></ul>
+        <ul>
+          <li>每天減少工作時間 1 小時；減少之工作時間不給薪。</li>
+          <li>或調整每日工作時間。</li>
+        </ul>
+        <p class="apply"><b>申請：</b>請向直屬主管及 HR 提出。</p>
+      </article>
+      <article class="card">
+        <h3>員工育兒補貼<span class="tag co">公司福利</span></h3>
+        <p class="who">到職滿 3 個月之正職員工，子女未滿 12 歲</p>
+        <ul class="pills"><li class="hl">每名子女每年 3,000 元</li><li>子女人數不限</li></ul>
+        <ul>
+          <li>配偶同為公司員工者，不得重複申請同一子女。</li>
+          <li>每年 6 月統一發放。</li>
+        </ul>
+        <p class="apply"><b>申請：</b>每年 1 月 1 日至 5 月 31 日，填寫「員工育兒補貼申請表」並檢附戶口名簿影本，經主管核准後交 HR。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 05 照顧家人 ===================== -->
+<section class="stage" id="family">
+  <div class="wrap">
+    <p class="stage-label">STAGE 05</p>
+    <h2>照顧家人</h2>
+    <p class="intro">家庭成員需要親自照顧時，可請家庭照顧假。若是為照顧 8 歲以下子女，亦可改請育兒假。</p>
+    <div class="cards">
+      <article class="card">
+        <h3>家庭照顧假</h3>
+        <p class="who">家庭成員預防接種、發生嚴重疾病或其他重大事故，須親自照顧之員工</p>
+        <ul class="pills"><li class="hl">每年 7 日</li><li>以小時計</li><li>不給薪</li></ul>
+        <ul>
+          <li>日數併入事假計算；請滿 7 日後，仍得以家庭照顧事由請事假，兩者合計每年不超過 14 日。</li>
+          <li>不影響全勤及考績。</li>
+        </ul>
+        <p class="apply"><b>申請：</b>於差勤系統請假。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 試算 ===================== -->
+<section class="stage" id="calc">
+  <div class="wrap">
+    <p class="stage-label">TOOLS</p>
+    <h2>試算工具</h2>
+    <p class="intro">輸入月薪或日期即可試算。結果僅供參考，實際金額與日期以公司核定及勞保局核定結果為準。</p>
+    <p class="privacy">月薪與日期僅於本頁面計算，不會傳送或儲存。</p>
+
+    <div class="calc-tabs" role="tablist" aria-label="試算工具">
+      <button role="tab" id="t-allow" aria-controls="p-allow" aria-selected="true">育兒津貼試算</button>
+      <button role="tab" id="t-mat" aria-controls="p-mat" aria-selected="false" tabindex="-1">產假薪資試算</button>
+      <button role="tab" id="t-date" aria-controls="p-date" aria-selected="false" tabindex="-1">重要日期計算</button>
+    </div>
+
+    <div class="calc" role="tabpanel" id="p-allow" aria-labelledby="t-allow">
+      <div class="calc-opts">
+        <label>月薪（元）<input class="money" id="a-salary" type="number" inputmode="numeric" min="0" step="100" placeholder="例如 45000"></label>
+      </div>
+      <div id="a-out"><p class="calc-empty">請輸入月薪。</p></div>
+    </div>
+
+    <div class="calc" role="tabpanel" id="p-mat" aria-labelledby="t-mat" hidden>
+      <div class="calc-opts">
+        <label>月薪（元）<input class="money" id="m-salary" type="number" inputmode="numeric" min="0" step="100" placeholder="例如 45000"></label>
+        <label>假別
+          <select id="m-type">
+            <option value="98">分娩：產假 14 週</option>
+            <option value="28">流產：妊娠 3 個月以上（4 週）</option>
+            <option value="14">流產：2 個月以上未滿 3 個月（2 週）</option>
+            <option value="10">流產：未滿 2 個月（10 日）</option>
+          </select>
+        </label>
+        <label>請假前受僱期間
+          <select id="m-tenure">
+            <option value="1">滿 6 個月</option>
+            <option value="0.5">未滿 6 個月</option>
+          </select>
+        </label>
+      </div>
+      <div id="m-out"><p class="calc-empty">請輸入月薪。</p></div>
+    </div>
+
+    <div class="calc" role="tabpanel" id="p-date" aria-labelledby="t-date" hidden>
+      <div class="calc-opts">
+        <label>分娩日（或預產期）<input id="d-birth" type="date"></label>
+        <label>產假開始日（選填，預設為分娩日）<input id="d-start" type="date"></label>
+      </div>
+      <div id="d-out"><p class="calc-empty">請輸入分娩日或預產期。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section class="stage faq" id="faq">
+  <div class="wrap">
+    <p class="stage-label">FAQ</p>
+    <h2>常見問題與窗口</h2>
+    <details><summary>2026 年已請過以日育嬰留停，2027 年還能請 60 日育兒假嗎？</summary>
+      <div class="ans">可以。2026 年已請之以日育嬰留職停薪日數不扣除，2027 年起仍可依規定請休育兒假。</div></details>
+    <details><summary>2027 年以前已請滿 2 年育嬰留停，還能請育兒假或育兒留停嗎？</summary>
+      <div class="ans">同一名子女已請滿 2 年者，依法不能再申請。未請滿 2 年，且子女未滿 9 歲者，可在剩餘期間內申請。</div></details>
+    <details><summary>2027 年 1 月 1 日時正在請 8 週產假，可以延長為 14 週嗎？</summary>
+      <div class="ans">可以。新制上路時仍在產假期間者，直接適用 14 週。陪產假亦同：1 月 1 日時仍在請休期間且尚未請完者，適用 14 日。</div></details>
+    <details><summary>父母可以同時請育兒留職停薪嗎？</summary>
+      <div class="ans">可以，父母可各自依規定申請；津貼亦為父母各自請領。雙親均領滿 6 個月後，可各再請領 3 個月。</div></details>
+    <details><summary>育兒假和家庭照顧假有什麼不同？</summary>
+      <div class="ans">育兒假限照顧 8 歲以下子女，以日計，可於津貼期間內請領 8 成津貼；家庭照顧假適用於所有家庭成員，以小時計，不給薪，併入事假計算。</div></details>
+    <details><summary>收養或擔任監護人，可以適用嗎？</summary>
+      <div class="ans">育兒假及育兒留職停薪，依法亦適用收養期間共同生活之子女及經法院選定之監護子女。實際適用情形請洽 HR。</div></details>
+    <details><summary>津貼與給付一定會核發嗎？</summary>
+      <div class="ans">勞保生育給付、生育補助及育兒留職停薪津貼，以勞保局實際核定結果為準；HR 僅提供申請協助。</div></details>
+
+    <h3 style="margin:32px 0 8px">申請窗口</h3>
+    <div class="table-scroll"><table>
+      <thead><tr><th>事項</th><th>窗口</th></tr></thead>
+      <tbody>
+        <tr><td>請假、育兒假、育兒留職停薪、育兒留停津貼</td><td>HR［請假與留停窗口姓名及分機待補］</td></tr>
+        <tr><td>生育給付、新生兒團險加保等保險事項</td><td>HR Daniel Yen（分機 1152）</td></tr>
+        <tr><td>結婚津貼、生育津貼</td><td>職工福利委員會</td></tr>
+        <tr><td>員工育兒補貼</td><td>HR［窗口待補］</td></tr>
+        <tr><td>健保眷屬加保</td><td>員工自行至 Apollo 系統辦理</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>最後更新：［公告日期待補］｜本頁依 2027 年 1 月 1 日起施行之性別平等工作法、就業保險法及公司相關辦法整理。</p>
+    <p>性別平等工作法施行細則、育兒留職停薪及育兒假實施辦法已於 2026 年 12 月 23 日發布，2027 年 1 月 1 日施行；本頁內容僅供說明，實際權益以法令、公司工作規則及公告為準。</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // ---------- CONFIG：每年依主管機關公告更新 ----------
+  var CONFIG = {
+    // 就業保險投保薪資級距（2027 年起，上限 50,600）
+    grades: [30900, 31800, 33300, 34800, 36300, 38200, 40100, 42000, 43900, 45800, 48200, 50600],
+    allowRate: 0.6, allowExtra: 0.2, baseMonths: 6, extraMonths: 3
+  };
+  function fmt(n) { return Math.round(n).toLocaleString('zh-TW'); }
+  function gradeOf(s) { for (var i = 0; i < CONFIG.grades.length; i++) if (CONFIG.grades[i] >= s) return CONFIG.grades[i]; return CONFIG.grades[CONFIG.grades.length - 1]; }
+
+  // ---------- tabs ----------
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.calc-tabs [role="tab"]'));
+  function select(tab) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { select(t); });
+    t.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { var n = tabs[(i + d + tabs.length) % tabs.length]; select(n); n.focus(); e.preventDefault(); }
+    });
+  });
+
+  // ---------- 育兒津貼 ----------
+  var aIn = document.getElementById('a-salary'), aOut = document.getElementById('a-out');
+  function calcAllow() {
+    var s = parseFloat(aIn.value);
+    if (!s || s <= 0) { aOut.innerHTML = '<p class="calc-empty">請輸入月薪。</p>'; return; }
+    var g = gradeOf(s), base = Math.round(g * CONFIG.allowRate), extra = Math.round(g * CONFIG.allowExtra), m = base + extra;
+    aOut.innerHTML =
+      '<p>適用投保薪資：<b>' + fmt(g) + ' 元</b>' + (s > CONFIG.grades[CONFIG.grades.length - 1] ? '（已達上限）' : '') + '</p>' +
+      '<p class="big">每月約 <mark>' + fmt(m) + ' 元</mark></p>' +
+      '<div class="table-scroll"><table><thead><tr><th>項目</th><th class="amt">金額</th></tr></thead><tbody>' +
+      '<tr><td>就業保險津貼（60%）</td><td class="amt">' + fmt(base) + ' 元／月</td></tr>' +
+      '<tr><td>政府加發（20%）</td><td class="amt">' + fmt(extra) + ' 元／月</td></tr>' +
+      '<tr><td>請育兒假時，每日約</td><td class="amt">' + fmt(m / 30) + ' 元／日</td></tr>' +
+      '<tr><td>請領 6 個月合計</td><td class="amt">' + fmt(m * CONFIG.baseMonths) + ' 元</td></tr>' +
+      '<tr><td>雙親均領滿 6 個月後，再請領 3 個月（合計 9 個月）</td><td class="amt">' + fmt(m * (CONFIG.baseMonths + CONFIG.extraMonths)) + ' 元</td></tr>' +
+      '</tbody></table></div>' +
+      '<p class="small">以月薪對應投保薪資估算；實際依申請前 6 個月平均月投保薪資計算，以勞保局核定為準。</p>';
+  }
+  aIn.addEventListener('input', calcAllow);
+
+  // ---------- 產假薪資 ----------
+  var mIn = document.getElementById('m-salary'), mType = document.getElementById('m-type'), mTen = document.getElementById('m-tenure'), mOut = document.getElementById('m-out');
+  function calcMat() {
+    var s = parseFloat(mIn.value);
+    if (!s || s <= 0) { mOut.innerHTML = '<p class="calc-empty">請輸入月薪。</p>'; return; }
+    var days = parseInt(mType.value, 10), r = parseFloat(mTen.value), daily = s / 30, total = daily * days * r;
+    var rows = '<tr><td>日薪（月薪 ÷ 30）</td><td class="amt">' + fmt(daily) + ' 元</td></tr>' +
+      '<tr><td>假期日數</td><td class="amt">' + days + ' 日</td></tr>' +
+      '<tr><td>給薪比例</td><td class="amt">' + (r === 1 ? '全薪' : '減半') + '</td></tr>';
+    if (days === 98) rows += '<tr><td>其中前 8 週（56 日）</td><td class="amt">' + fmt(daily * 56 * r) + ' 元</td></tr>' +
+      '<tr><td>其中第 9–14 週（42 日）</td><td class="amt">' + fmt(daily * 42 * r) + ' 元</td></tr>';
+    mOut.innerHTML = '<p class="big">假期薪資約 <mark>' + fmt(total) + ' 元</mark></p>' +
+      '<div class="table-scroll"><table><thead><tr><th>項目</th><th class="amt">內容</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      (days === 98 ? '<p class="small">產假薪資由公司給付；另可向勞保局申請生育給付＋生育補助，符合資格者每胎合計 10 萬元。第 9–14 週如申請提前銷假復職，該期間改領工作之薪資。</p>'
+                   : '<p class="small">流產假薪資由公司給付。</p>') +
+      '<p class="small">以月薪 ÷ 30 估算，實際金額依薪資單為準。</p>';
+  }
+  [mIn, mType, mTen].forEach(function (el) { el.addEventListener('input', calcMat); el.addEventListener('change', calcMat); });
+
+  // ---------- 重要日期 ----------
+  var dBirth = document.getElementById('d-birth'), dStart = document.getElementById('d-start'), dOut = document.getElementById('d-out');
+  var W = ['日', '一', '二', '三', '四', '五', '六'];
+  function parse(v) { if (!v) return null; var p = v.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function add(d, n) { var x = new Date(d.getTime()); x.setDate(x.getDate() + n); return x; }
+  function addYears(d, y) { var x = new Date(d.getTime()); x.setFullYear(x.getFullYear() + y); if (x.getMonth() !== d.getMonth()) x.setDate(0); return x; }
+  function f(d) { return d.getFullYear() + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + ('0' + d.getDate()).slice(-2) + '（' + W[d.getDay()] + '）'; }
+  function calcDate() {
+    var b = parse(dBirth.value);
+    if (!b) { dOut.innerHTML = '<p class="calc-empty">請輸入分娩日或預產期。</p>'; return; }
+    var s = parse(dStart.value) || b;
+    var rows = [
+      ['產假期間（14 週）', f(s) + ' 至 ' + f(add(s, 97))],
+      ['可申請提前銷假復職（第 9 週起）', f(add(s, 56)) + ' 起，須於預定復職日 10 日前提出'],
+      ['陪產假可請休範圍', '須於包含分娩日之連續 60 日內請休，最早 ' + f(add(b, -59)) + '，最晚 ' + f(add(b, 59))],
+      ['哺（集）乳時間', '至 ' + f(add(addYears(b, 2), -1)) + '（子女滿 2 歲前）'],
+      ['減少或調整工時', '至 ' + f(add(addYears(b, 3), -1)) + '（子女滿 3 歲前）'],
+      ['育兒假：滿 3 歲前日數上限適用至', f(add(addYears(b, 3), -1))],
+      ['育兒假、育兒留職停薪可申請至', f(add(addYears(b, 9), -1)) + '（子女滿 9 歲前）'],
+      ['員工育兒補貼可申請至', '子女滿 12 歲（' + f(addYears(b, 12)) + '）前之申請期間']
+    ];
+    dOut.innerHTML = '<div class="table-scroll"><table><thead><tr><th>項目</th><th>日期</th></tr></thead><tbody>' +
+      rows.map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>'; }).join('') +
+      '</tbody></table></div><p class="small">以輸入日期推算，實際以出生證明所載日期及公司核定為準。產假期間之例假日及國定假日一併計入。</p>';
+  }
+  [dBirth, dStart].forEach(function (el) { el.addEventListener('input', calcDate); el.addEventListener('change', calcDate); });
+})();
+</script>
+</body>
+</html>
